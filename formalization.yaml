@@ -1,0 +1,137 @@
+version: "v0.4"
+
+project:
+  name: "Kourovka Notebook Problem 19.25: Counterexample to Simplicity from Order and Totient Sum"
+  description: >-
+    Standalone Lean 4 / Mathlib formalization of
+    `Kourovka.«19.25».kourovka_19_25` from
+    `FormalConjectures/Kourovka/19_25.lean` in
+    `google-deepmind/formal-conjectures`: disproving the conjecture that
+    having the same order and Euler totient sum of element orders as a
+    finite simple group forces a finite group to be simple, via the explicit
+    counterexample G = PSU(3,3) = SU(3,3) and H = C_6 x S_4 x AGL(1,7) of
+    order 6048 and totient sum 23984.
+  authors:
+    - "Alp Albayrak"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Alp Albayrak"
+
+classification:
+  arxiv: ["math.GR"]
+  msc2020: ["20D05", "20D60", "20G40"]
+
+sources:
+  - title: "On Some Problems from the Kourovka Notebook"
+    authors:
+      - "Wouter van Doorn"
+      - "Egor Judin"
+      - "Pietro Monticone"
+      - "David Morrison"
+    id: "https://arxiv.org/abs/2607.17477v1"
+    type: "paper"
+    location: "Theorem 4.1"
+    relationship: "formalizes"
+    license: "unknown"
+    author_endorsement: "n/a"
+    note: >-
+      Constructs the explicit counterexample G = PSU(3,3) and
+      H = C_6 x S_4 x (C_7 rtimes C_6) of order 6048 and totient sum 23984,
+      resolving Kourovka Notebook Problem 19.25 in the negative.
+  - title: "The Kourovka Notebook: Unsolved Problems in Group Theory, Problem 19.25"
+    authors:
+      - "Brian Curtin"
+      - "G. R. Pourgholi"
+    id: "https://arxiv.org/abs/1401.0300v40"
+    type: "other"
+    location: "Problem 19.25"
+    relationship: "background"
+    license: "unknown"
+    author_endorsement: "n/a"
+    note: >-
+      Original question asking whether a finite group H with the same order
+      and totient sum of element orders as a finite simple group G must be
+      simple.
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/eef6dee9d889a551dba1d506a43599ff56dd5291/FormalConjectures/Kourovka/19_25.lean"
+    relationship: "builds-on"
+    note: >-
+      Verbatim source (Apache-2.0) of the target statement
+      `Kourovka.«19.25».kourovka_19_25` (which has a `sorry` body upstream).
+
+status:
+  scope: >-
+    Proved: `Kourovka.«19.25».kourovka_19_25`, establishing by explicit
+    counterexample that a finite group H sharing order 6048 and element-order
+    totient sum 23984 with the finite simple group SU(3,3) = PSU(3,3) need
+    not be simple.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+  main_results:
+    - declaration: "Kourovka.«19.25».kourovka_19_25"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Gemini (Google)"]
+      framework: "AlpLab Cloud Agent Hub"
+      tool_setup: >-
+        AI agent wrote the Lean 4 proof against Mathlib on Lean v4.37.0-rc1 with
+        narrow Mathlib imports, and verified Solution against Challenge with
+        `lake comparator` across Lean default kernel, nanoda_bin, and con-ron.
+        No human edited the Lean source.
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "0 USD (subscription-based usage)"
+        hardware: "one cloud virtual machine, used for compilation"
+      prompting_notes: >-
+        The human maintainer asked the agents to formalize statements tagged
+        `research solved` in google-deepmind/formal-conjectures with exact
+        upstream statement fidelity.
+  spend_usd: "0 USD (subscription-based usage)"
+  notes: >-
+    Produced by an AI agent and mechanically checked by Lean, nanoda_bin, and con-ron.
+    The human maintainer directed the work and is responsible for this repository,
+    but has not reviewed the Lean proof line by line.
+
+fidelity:
+  divergences: >-
+    `Challenge.lean` and `Solution.lean` state
+    `Kourovka.«19.25».kourovka_19_25` verbatim from
+    `google-deepmind/formal-conjectures` at commit
+    `eef6dee9d889a551dba1d506a43599ff56dd5291`, replacing `FormalConjecturesUtil`
+    with narrow Mathlib imports.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "none"
+  notes: >-
+    Statement compared with the upstream file by exact match.
+    `lake comparator` from Lean v4.37.0-rc1 accepted Solution against Challenge
+    across Lean default kernel, nanoda_bin, and con-ron (12369 declarations
+    verified), permitting only propext, Classical.choice, and Quot.sound.
+    No human line-by-line proof review has been performed.
+
+alignment:
+  namespaces:
+    - "Kourovka.«19.25»"
+  statements:
+    - source: "W. van Doorn, E. Judin, P. Monticone, D. Morrison (arXiv:2607.17477v1), Theorem 4.1, as stated in FormalConjectures/Kourovka/19_25.lean"
+      lean: "Kourovka.«19.25».kourovka_19_25"
+      module: "Solution"
+      status: "proved"
+      note: "Theorem statement identical to formal-conjectures."
+
+acknowledgements: >-
+  Mathlib; W. van Doorn, E. Judin, P. Monticone, D. Morrison; B. Curtin,
+  G. R. Pourgholi; google-deepmind/formal-conjectures for the target statement.
